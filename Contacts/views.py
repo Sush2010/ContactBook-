@@ -11,8 +11,13 @@ def add_contact(request):
         phone = request.POST.get("phone")
         email = request.POST.get("email")
 
-        Contact.objects.create(name=name, phone=phone, email=email)
-        return redirect("home")
+        if name and phone and email:  
+            Contact.objects.create(
+                name=name,
+                phone=phone,
+                email=email
+            )
+            return redirect("home")
 
     return render(request, "add.html")
 
