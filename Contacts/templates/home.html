@@ -1,0 +1,36 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+
+<div class="container">
+
+<h2>Contact List</h2>
+
+<a href="{% url 'add' %}" class="add-btn">Add Contact</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Action</th>
+    </tr>
+
+    {% for contact in contacts %}
+    <tr>
+        <td>{{ contact.name }}</td>
+        <td>{{ contact.phone }}</td>
+        <td>{{ contact.email }}</td>
+        <td>
+            <div class="action-row">
+                <a href="{% url 'edit' contact.id %}" class="edit-btn">Edit</a>
+                <a href="{% url 'delete' contact.id %}" class="delete-btn">Delete</a>
+            </div>
+        </td>
+
+    </tr>
+    {% endfor %}
+</table>
+
+</div>
